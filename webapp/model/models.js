@@ -1,0 +1,1 @@
+sap.ui.define(["sap/ui/model/json/JSONModel","sap/ui/model/BindingMode","sap/ui/Device"],function(e,i,n){"use strict";return{createDeviceModel:function(){var u=new e(n);return u.setDefaultBindingMode(i.OneWay),u}}});

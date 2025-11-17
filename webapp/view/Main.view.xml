@@ -1,0 +1,99 @@
+<mvc:View
+    xmlns:blocks="zmm_ocs_create_reservation.blocks"
+    controllerName="zmm_ocs_create_reservation.controller.Main"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+><f:DynamicPage
+        id="idDynamicPage"
+        headerExpanded="true"
+    ><f:title><f:DynamicPageTitle><f:actions><Button
+                        text="Clear and Start Over"
+                        type="Ghost"
+                        press=".onStartOverButton"
+                    /></f:actions><f:actions><Button
+                        text="Adopt Rejected Reservation"
+                        type="Default"
+                        press=".onAdoptRejectedReservation"
+                    /></f:actions></f:DynamicPageTitle></f:title><f:header><f:DynamicPageHeader><f:content><fb:FilterBar
+                        id="idFilterBarReservation"
+                        useToolbar="false"
+                        showFilterConfiguration="false"
+                        search=".onFilterGoButton"
+                    ><fb:filterGroupItems><fb:FilterGroupItem
+                                name="DocumentDate"
+                                label="Document Date"
+                                groupName="idGroupFBDocDate"
+                                visibleInFilterBar="true"
+                            ><fb:control><DatePicker
+                                        required="true"
+                                        displayFormat="dd-MM-yyyy"
+                                        value="{'path' : 'HeaderValueJson>/Rsdat',
+                                    'type' : 'sap.ui.model.type.Date',
+                                    'formatOptions' : { 'pattern' : 'dd-MM-yyyy',
+                                                        'UTC' : true,
+                                                        'strictParsing': true } 
+                                   }"
+                                    /></fb:control></fb:FilterGroupItem><fb:FilterGroupItem
+                                name="StorageLocation"
+                                label="Storage Location"
+                                groupName="idGroupFBSloc"
+                                visibleInFilterBar="true"
+                            ><fb:control><Input
+                                        id="idFilterInputSloc"
+                                        valueHelpRequest=".onValueHelpStorageLocation"
+                                        showValueHelp="true"
+                                        showSuggestion="true"
+                                        suggestionItems="{ path: '/SH_StorageLocationSet' }"
+                                        required="true"
+                                        maxLength="4"
+                                        value="{HeaderValueJson>/Lgort}"
+                                    ><suggestionItems><core:ListItem
+                                                key="{Lgort}"
+                                                text="{Lgort}"
+                                                additionalText="{LgortDesc}"
+                                            /></suggestionItems></Input></fb:control></fb:FilterGroupItem><fb:FilterGroupItem
+                                name="CostCenter"
+                                label="Cost Center"
+                                groupName="idGroupFBCostCenter"
+                                visibleInFilterBar="true"
+                            ><fb:control><Input
+                                        id="idFilterInputCostCenter"
+                                        required="true"
+                                        value="{HeaderValueJson>/Kostl}"
+                                        editable="false"
+                                    /></fb:control></fb:FilterGroupItem><fb:FilterGroupItem
+                                name="Plant"
+                                label="Plant"
+                                groupName="idGroupFBPlant"
+                                visibleInFilterBar="true"
+                            ><fb:control><Input
+                                        id="idFilterInputPlant"
+                                        required="true"
+                                        value="{HeaderValueJson>/Werks}"
+                                        editable="false"
+                                    /></fb:control></fb:FilterGroupItem><fb:FilterGroupItem
+                                name="BusinessArea"
+                                label="Business Area"
+                                groupName="idGroupFBBusinessArea"
+                                visibleInFilterBar="true"
+                            ><fb:control><Input
+                                        id="idFilterInputBusinessArea"
+                                        required="false"
+                                        editable="false"
+                                        value="{HeaderValueJson>/Gsber}"
+                                    /></fb:control></fb:FilterGroupItem><fb:FilterGroupItem
+                                name="MovementType"
+                                label="Movement Type"
+                                groupName="idGroupFBMovementType"
+                                visibleInFilterBar="true"
+                            ><fb:control><Input
+                                        id="idFilterInputMovementType"
+                                        required="false"
+                                        editable="false"
+                                        value="{HeaderValueJson>/MovementType}"
+                                    ></Input></fb:control></fb:FilterGroupItem></fb:filterGroupItems></fb:FilterBar></f:content></f:DynamicPageHeader></f:header><f:content></f:content></f:DynamicPage></mvc:View>

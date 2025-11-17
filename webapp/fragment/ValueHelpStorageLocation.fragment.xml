@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+><SelectDialog
+		noDataText="No Storage Location Found"
+		title="Select Storage Location"
+		search=".onValueHelpStorageLocationSearch"
+		confirm=".onValueHelpStorageLocationConfirm"
+		cancel=".onValueHelpStorageLocationCancel"
+		items="{
+			path: 'LocalSearchHelp>/SH_StorageLocationSet'
+		}"><StandardListItem
+			title="{LocalSearchHelp>Lgort}"
+			description="{LocalSearchHelp>LgortDesc}"
+			type="Active" /></SelectDialog></core:FragmentDefinition>

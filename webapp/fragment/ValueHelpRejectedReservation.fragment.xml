@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+><SelectDialog
+		noDataText="No Recent Rejected Reservation Found"
+		title="Recent Rejected Reservation"
+		search=".onValueHelpRejectedReservationSearch"
+		confirm=".onValueHelpRejectedReservationConfirm"
+		cancel=".onValueHelpRejectedReservationCancel"
+		items="{
+			path: 'RejectedReservationJson>/'
+		}"
+		growing="true"
+		growingThreshold="10"><StandardListItem
+			title="{RejectedReservationJson>Rsnum}"
+			type="Active" /></SelectDialog></core:FragmentDefinition>

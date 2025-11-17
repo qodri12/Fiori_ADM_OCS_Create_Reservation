@@ -1,0 +1,75 @@
+<core:FragmentDefinition
+    xmlns:vbm="sap.ui.vbm"
+    xmlns:layout="sap.ui.layout"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:grid="sap.ui.layout.cssgrid"
+    xmlns:f="sap.f"
+    xmlns:t="sap.tnt"
+    xmlns:form="sap.ui.layout.form"
+><Dialog
+        title="Select Material from Catalog"
+        contentWidth="75rem"
+        draggable="true"
+        resizable="true"
+    ><content><Panel
+                id="panelForGridList"
+                backgroundDesign="Transparent"
+            ><f:GridList
+                    id="idListValueHelpMaterial"
+                    items="{ path: '/CatalogMaterialSet' }"
+                    growing="true"
+                    growingThreshold="10"
+                    width="100%"
+                ><f:headerToolbar><Toolbar><SearchField
+                                id="idValueHelpMaterialSearch"
+                                search=".onValueHelpMaterialSearch"
+                                width="20rem"
+                            /></Toolbar></f:headerToolbar><f:customLayout><grid:GridBoxLayout boxWidth="14rem" /></f:customLayout><f:GridListItem><VBox
+                            height="100%"
+                            justifyContent="SpaceBetween"
+                        ><layoutData><FlexItemData
+                                    growFactor="1"
+                                    shrinkFactor="0"
+                                /></layoutData><VBox class="sapUiSmallMargin"><HBox justifyContent="SpaceBetween"><Title
+                                        text="{Matnr}"
+                                        wrapping="true"
+                                    /><t:InfoLabel
+                                        text="{=${Opexmaterial}==='X' ? 'OPEX' : ''}"
+                                        visible="{=${Opexmaterial}==='X' ? true : false}"
+                                        colorScheme="1"
+                                    /></HBox><Label
+                                    text="{Maktx}"
+                                    wrapping="true"
+                                /></VBox><VBox alignItems="Center"><Image
+                                    src="{Geturl}"
+                                    width="14rem"
+                                    class="imageDisplayBlock"
+                                    press=".onValueHelpMaterialDetail"
+                                /></VBox><form:SimpleForm
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="4"
+                                labelSpanL="3"
+                                labelSpanM="3"
+                                labelSpanS="12"
+                                emptySpanS="0"
+                                adjustLabelSpan="false"
+                                columnsXL="1"
+                                columnsL="1"
+                                columnsM="1"
+                                singleContainerFullSize="false"
+                            ><form:content><Label
+                                        text="Plant / Sloc / Rack Address"
+                                        wrapping="true"
+                                    /><Text
+                                        text="{Werks} / {Lgort} / {Lgpla}"
+                                        wrapping="false"
+                                    /></form:content></form:SimpleForm><OverflowToolbar design="Solid"><ToolbarSpacer /><Button
+                                    text="Select Material"
+                                    press=".onSelectMaterialFromCatalog"
+                                    type="Emphasized"
+                                /></OverflowToolbar></VBox></f:GridListItem></f:GridList></Panel></content><endButton><Button
+                text="Cancel"
+                press=".onValueHelpTableMaterialCancel"
+            /></endButton></Dialog></core:FragmentDefinition>

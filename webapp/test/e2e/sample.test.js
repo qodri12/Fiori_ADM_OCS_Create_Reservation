@@ -1,0 +1,1 @@
+const{wdi5:wdi5}=require("wdio-ui5-service");describe("samples",()=>{it("should log",()=>{wdi5.getLogger().log("hello world!")}),it.skip("should retrieve a UI5 control",async()=>{const e=await browser.asControl({selector:{controlType:"sap.m.App",viewName:"ui5.typescript.helloworld.view.App"}});expect(e).toBeDefined()})});

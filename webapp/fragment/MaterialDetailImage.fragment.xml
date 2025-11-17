@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+><Dialog
+        type="Message"
+        title="Detail Material Information"
+        draggable="true"
+        stretch="true"
+    ><content><VBox alignItems="Center"><Image
+                    id="idMaterialDetailImage"
+                    backgroundSize="cover"
+                    densityAware="false"
+                    backgroundPosition="center"
+                /></VBox></content><endButton><Button
+                text="Close"
+                press=".onDialogMaterialDetailImageCancel"
+            /></endButton></Dialog></core:FragmentDefinition>

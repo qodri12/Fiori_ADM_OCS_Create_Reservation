@@ -1,0 +1,1 @@
+sap.ui.define(["zmm_ocs_create_reservation/controller/Main.controller"],function(t){"use strict";QUnit.module("Sample App controller test"),QUnit.test("The AppController class has a sayHello method",function(e){e.strictEqual(typeof t.prototype.sayHello,"function")})});

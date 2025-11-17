@@ -1,0 +1,1 @@
+window.suite=function(){var t=new parent.jsUnitTestSuite,n=location.pathname.match(/(.*\/)(?:[^/]+)/),e=n&&n[1];return t.addTestPage(e+"unit/unitTests.qunit.html"),t.addTestPage(e+"integration/opaTests.qunit.html"),t};

@@ -1,0 +1,153 @@
+<core:FragmentDefinition
+    xmlns:layout="sap.ui.layout"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.tnt"
+><Table
+        id="idTableReservation"
+        inset="false"
+        autoPopinMode="false"
+        mode="MultiSelect"
+        contextualWidth="Auto"
+        items="{ReservationJson>/}"
+        selectionChange=".onSelectionChangeTableReservation"
+    ><headerToolbar><OverflowToolbar id="idTableReservationToolbar"><Title
+                    text="Reservation List {HeaderValueJson>/Rsnum}"
+                    level="H2"
+                /><ToolbarSpacer /><Button
+                    id="idAddItemReservationButton"
+                    text="Add"
+                    type="Transparent"
+                    icon="sap-icon://add"
+                    press=".onAddItemReservation"
+                    enabled="{StateUI>/AddItemEnabled}"
+                    visible="true"
+                /><Button
+                    id="idDuplicateItemReservationButton"
+                    text="Duplicate"
+                    type="Transparent"
+                    icon="sap-icon://copy"
+                    press=".onDuplicateItemReservation"
+                    enabled="false"
+                    visible="true"
+                /><Button
+                    id="idDeleteItemReservationButton"
+                    text="Delete"
+                    type="Transparent"
+                    press=".onDeleteItemReservation"
+                    visible="true"
+                    icon="sap-icon://delete"
+                    enabled="false"
+                /><Button
+                    id="idPrintButton"
+                    text="Print"
+                    icon="sap-icon://print"
+                    type="Emphasized"
+                    press=".onShowReservationDocumentPDF"
+                    enabled="{StateUI>/PrintEnabled}"
+                /><Button
+                    id="idPostButton"
+                    text="Post"
+                    type="Emphasized"
+                    press=".onPostReservationButton"
+                    enabled="{StateUI>/PostEnabled}"
+                /></OverflowToolbar></headerToolbar><columns><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+                width="13%"
+            ><Text text="Material No." /></Column><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+            ><Text text="Material Desc" /></Column><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+                width="14%"
+            ><Text text="Qty" /></Column><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+                width="6%"
+            ><Text text="Min. of Qty" /></Column><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+                width="12%"
+            ><Text text="Requirement Date" /></Column><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+                hAlign="Center"
+                width="6%"
+            ><Text text="Mov. Allowed" /></Column><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+                width="10%"
+            ><Text text="Rack Address" /></Column><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+                width="18%"
+            ><Text text="G/L Account" /></Column><Column
+                minScreenWidth="Tablet"
+                demandPopin="true"
+                width="6%"
+            ><Text text="" /></Column><Column
+                minScreenWidth="1920px"
+                demandPopin="true"
+                popinDisplay="Block"
+            ><Text text="Short Text" /></Column></columns><items><ColumnListItem vAlign="Middle"><cells><Input
+                        required="true"
+                        value="{path : 'ReservationJson>Matnr', 
+                                type : 'sap.ui.model.odata.type.String', 
+                                constraints : { isDigitSequence : true }}"
+                        valueHelpRequest=".onValueHelpTableMaterial"
+                        showValueHelp="true"
+                        liveChange=".onChangeMaterialFieldTable"
+                        enabled="true"
+                        valueHelpOnly="true"
+                    /><Text
+                        text="{ReservationJson>Maktx}"
+                        wrapping="true"
+                    /><Input
+                        name="QuantityCellInput"
+                        required="true"
+                        value="{ path: 'ReservationJson>Erfmg',
+                                 type: 'sap.ui.model.odata.type.Decimal',
+                                 formatOptions: {minFractionDigits:0,maxFractionDigits:3},
+                                 constraints:{precision:13,scale:3} }"
+                        description="{ReservationJson>Erfme}"
+                        enabled="true"
+                        liveChange=".onChangeQuantityFieldTable"
+                    /><Text
+                        text="{ReservationJson>Moq} {ReservationJson>Erfme}"
+                    /><DatePicker
+                        required="true"
+                        change=".onChangeRequirementDateFieldTable"
+                        value="{'path' : 'ReservationJson>Bdter',
+                                    'type' : 'sap.ui.model.type.Date',
+                                    'formatOptions' : { 'pattern' : 'dd-MM-yyyy',
+                                                        'UTC' : true,
+                                                        'strictParsing': true } 
+                                   }"
+                    /><CheckBox selected="{ReservationJson>Xwaok}" /><Input
+                        required="true"
+                        value="{ReservationJson>Lgpla}"
+                        showValueHelp="false"
+                        editable="false"
+                    /><Input
+                        editable="{ReservationJson>StateUIItem/GLAccountEditable}"
+                        required="{ReservationJson>StateUIItem/GLAccountRequired}"
+                        showValueHelp="false"
+                        showSuggestion="true"
+                        suggestionItems="{ path: '/SH_GLAccountSet' }"
+                        maxLength="10"
+                        value="{ReservationJson>Saknr}"
+                    ><suggestionItems><core:ListItem
+                                key="{Saknr}"
+                                text="{Saknr}"
+                                additionalText="{SaknrDesc}"
+                            /></suggestionItems></Input><t:InfoLabel
+                        text="{=${ReservationJson>Opexmaterial}==='X' ? 'OPEX' : ''}"
+                        visible="{=${ReservationJson>Opexmaterial}==='X' ? true : false}"
+                        colorScheme="1"
+                    /><Input
+                        required="false"
+                        value="{ReservationJson>Sgtxt}"
+                        enabled="true"
+                    /></cells></ColumnListItem></items></Table></core:FragmentDefinition>

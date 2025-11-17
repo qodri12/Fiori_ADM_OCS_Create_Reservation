@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+><SelectDialog
+		noDataText="No GL Account Found"
+		title="Select GL Account"
+		search=".onValueHelpGLAccountSearch"
+		confirm=".onValueHelpGLAccountConfirm"
+		cancel=".onValueHelpGLAccountCancel"
+		items="{
+			path: 'LocalSearchHelp>/SH_GLAccountSet'
+		}"><StandardListItem
+			title="{LocalSearchHelp>Saknr}"
+			description="{LocalSearchHelp>SaknrDesc}"
+			type="Active" /></SelectDialog></core:FragmentDefinition>

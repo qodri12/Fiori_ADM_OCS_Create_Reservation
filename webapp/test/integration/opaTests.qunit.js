@@ -1,0 +1,1 @@
+QUnit.config.autostart=!1,sap.ui.getCore().attachInit(function(){"use strict";sap.ui.require(["integration/HelloJourney"],function(){QUnit.start()})});
